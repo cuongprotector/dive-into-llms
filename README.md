@@ -1,5 +1,5 @@
 <p align="center">
-<h1 align="center">《动手学大模型》系列编程实践教程</h1>
+<h1 align="center">Chuỗi hướng dẫn thực hành lập trình 《Dive into LLMs》(动手学大模型)</h1>
 </p>
 <p align="center">
   	<a href="https://img.shields.io/badge/version-v0.1.0-blue">
@@ -26,52 +26,54 @@
 
 <div align="center">
 <p align="center">
-  <a href="#项目动机">项目动机</a>/
-  <a href="#教程目录">教程目录</a>/
-  <a href="#贡献者列表">贡献者列表</a>
+  <a href="#-động-cơ-dự-án">Động cơ dự án</a>/
+  <a href="#-mục-lục-hướng-dẫn">Mục lục hướng dẫn</a>/
+  <a href="#-danh-sách-người-đóng-góp">Danh sách người đóng góp</a>
 </p>
 </div>
 
+> **Ghi chú về bản dịch:** Đây là bản dịch tiếng Việt (nhánh `translate-vietnamese`) của repo gốc [Lordog/dive-into-llms](https://github.com/Lordog/dive-into-llms). Các thuật ngữ kỹ thuật được giữ nguyên tiếng Anh (fine-tuning, prompt, token, embedding, ...). Liên kết tới slide và notebook vẫn trỏ về repo gốc.
+
 ## 💡 Updates
 
-2025/06/06  感谢各位朋友们的关注和积极反馈！我们从以下两个方面对本教程进行了更新：
+2025/06/06  Cảm ơn sự quan tâm và những phản hồi tích cực của các bạn! Chúng tôi đã cập nhật hướng dẫn này ở hai khía cạnh sau:
 
-- [x] 上线国产化《大模型开发全流程》公益教程（含PPT、实验手册和视频），此处特别感谢华为昇腾社区的支持！
-- [x] 在原系列编程实践教程的基础上进行内容更新，并增加了新的主题（数学推理、GUI Agent、大模型对齐、隐写术等）！
+- [x] Ra mắt bộ hướng dẫn phi lợi nhuận "Toàn bộ quy trình phát triển LLM" (大模型开发全流程) trên nền tảng nội địa (gồm PPT, sổ tay thực nghiệm và video). Xin đặc biệt cảm ơn sự hỗ trợ của cộng đồng Huawei Ascend (昇腾)!
+- [x] Cập nhật nội dung trên nền chuỗi hướng dẫn thực hành gốc, đồng thời bổ sung các chủ đề mới (suy luận toán học, GUI Agent, căn chỉnh (alignment) LLM, steganography, v.v.)!
 
-## 🎯 项目动机
+## 🎯 Động cơ dự án
 
-《动手学大模型》系列编程实践教程，由上海交通大学《自然语言处理前沿技术》（NIS8021）、《人工智能安全技术》课程（NIS3353）讲义拓展而来（教师：[张倬胜](https://bcmi.sjtu.edu.cn/home/zhangzs/)），旨在提供大模型相关的入门编程参考。本教程属公益性质、完全免费。通过简单实践，帮助同学们快速入门大模型，更好地开展课程设计或学术研究。
+Chuỗi hướng dẫn thực hành lập trình 《Dive into LLMs》được mở rộng từ giáo trình của hai học phần tại Đại học Giao thông Thượng Hải: 《Công nghệ tiên tiến về xử lý ngôn ngữ tự nhiên》(NIS8021) và 《Công nghệ an toàn trí tuệ nhân tạo》(NIS3353) (giảng viên: [张倬胜](https://bcmi.sjtu.edu.cn/home/zhangzs/)). Mục tiêu là cung cấp tài liệu tham khảo lập trình nhập môn về LLM. Hướng dẫn này mang tính phi lợi nhuận và hoàn toàn miễn phí. Thông qua các bài thực hành đơn giản, chúng tôi giúp các bạn sinh viên nhanh chóng làm quen với LLM, từ đó thực hiện tốt hơn các đồ án môn học hoặc nghiên cứu học thuật.
 
-## 📚 教程目录
+## 📚 Mục lục hướng dẫn
 
-| 教程内容         | 简介                                                         | 地址                                                         |
+| Nội dung hướng dẫn | Giới thiệu | Địa chỉ |
 | ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| 微调与部署       | 预训练模型微调与部署指南：想提升预训练模型在指定任务上的性能？让我们选择合适的预训练模型，在特定任务上进行微调，并将微调后的模型部署成方便使用的Demo！ | [[课件](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter1/dive-into-llm.pdf)] [[教程](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter1/README.md)] [[脚本](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter1/dive-tuning.ipynb)] |
-| 提示学习与思维链 | 大模型的API调用与推理指南：“AI在线求鼓励？大模型对一些问题的回答令人大跌眼镜，但它可能只是想要一句「鼓励」” | [[课件](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter2/dive-into-prompting.pdf)] [[教程](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter2/README.md)] [[脚本](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter2/dive-prompting.ipynb)] |
-| 知识编辑         | 语言模型的编辑方法和工具：想操控语言模型在对指定知识的记忆？让我们选择合适的编辑方法，对特定知识进行编辑，并将对编辑后的模型进行验证！ | [[课件](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter3/dive_edit_0410.pdf)] [[教程](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter3/README.md)]  [[脚本](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter3/dive_edit.ipynb)] |
-| 数学推理         | 如何让大模型学会数学推理？让我们快速蒸馏一个迷你R1！         | [[课件](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter4/math.pdf)] [[教程](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter4/README.md)]  [[脚本](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter4/sft_math.ipynb)] |
-| 模型水印         | 语言模型的文本水印：在语言模型生成的内容中嵌入人类不可见的水印 | [[课件](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter5/watermark.pdf)] [[教程](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter5/README.md)]  [[脚本](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter5/watermark.ipynb)] |
-| 越狱攻击         | 想要得到更好的安全，要先从学会攻击开始。让我们了解越狱攻击如何撬开大模型的嘴！ | [[课件](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter6/dive-Jailbreak.pdf)] [[教程](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter6/README.md)] [[脚本](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter6/dive-jailbreak.ipynb)] |
-| 大模型隐写       | “看不见的墨水”！想让大模型在流畅回答的同时，悄悄携带只有“自己人”能识别的信息吗？大模型隐写告诉你！ | [[课件](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter7/stega.pdf)] [[教程](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter7/README.md)] [[脚本](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter7/llm_stega.ipynb)] |
-| 多模态模型       | 作为能够更充分模拟真实世界的多模态大语言模型，其如何实现更强大的多模态理解和生成能力？多模态大语言模型是否能够帮助实现AGI？ | [[课件](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter8/mllms.pdf)]  [[教程](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter8/README.md)] [[脚本](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter8/mllms.ipynb)] |
-| GUI智能体        | 想要饭来张口、解放双手？那么让我们一起来让AI Agent替你点外卖、回消息、购物比价吧！ | [[课件](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter9/GUIagent.pdf)]  [[教程](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter9/README.md)] [[脚本](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter9/GUIagent.ipynb)] |
-| 智能体安全       | 大模型智能体迈向了未来操作系统之旅。然而，大模型在开放智能体场景中能意识到风险威胁吗？ | [[课件](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter10/dive-into-safety.pdf)] [[教程](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter10/README.md)] [[脚本](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter10/agent.ipynb)] |
-| RLHF安全对齐     | 基于PPO的RLHF实验指南：本教程”十分危险“，阅读后请检查你的大模型是否在冷笑。 | [[课件](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter11/RLHF.pdf)] [[教程](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter11/README.md)] [[脚本](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter11/RLHF.ipynb)] |
+| Fine-tuning và triển khai | Hướng dẫn fine-tuning và triển khai mô hình pre-trained: muốn nâng cao hiệu năng của mô hình pre-trained trên một tác vụ cụ thể? Hãy chọn một mô hình pre-trained phù hợp, fine-tune trên tác vụ đó, rồi triển khai mô hình đã fine-tune thành một Demo dễ sử dụng! | [[Slide](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter1/dive-into-llm.pdf)] [[Hướng dẫn](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter1/README.md)] [[Notebook](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter1/dive-tuning.ipynb)] |
+| Prompt learning và Chain-of-Thought | Hướng dẫn gọi API và suy luận (inference) với LLM: "AI xin được động viên?" Câu trả lời của LLM cho một số câu hỏi khiến người ta kinh ngạc, nhưng có thể nó chỉ đang chờ một lời "động viên" | [[Slide](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter2/dive-into-prompting.pdf)] [[Hướng dẫn](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter2/README.md)] [[Notebook](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter2/dive-prompting.ipynb)] |
+| Knowledge Editing | Phương pháp và công cụ chỉnh sửa mô hình ngôn ngữ: muốn điều khiển những kiến thức mà mô hình ngôn ngữ ghi nhớ? Hãy chọn phương pháp chỉnh sửa phù hợp, chỉnh sửa một kiến thức cụ thể, rồi kiểm chứng mô hình sau khi chỉnh sửa! | [[Slide](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter3/dive_edit_0410.pdf)] [[Hướng dẫn](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter3/README.md)]  [[Notebook](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter3/dive_edit.ipynb)] |
+| Suy luận toán học | Làm thế nào để LLM học được suy luận toán học? Hãy cùng nhanh chóng distill một mini R1! | [[Slide](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter4/math.pdf)] [[Hướng dẫn](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter4/README.md)]  [[Notebook](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter4/sft_math.ipynb)] |
+| Watermark cho mô hình | Watermark văn bản của mô hình ngôn ngữ: nhúng vào nội dung do mô hình ngôn ngữ sinh ra một watermark mà con người không nhìn thấy được | [[Slide](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter5/watermark.pdf)] [[Hướng dẫn](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter5/README.md)]  [[Notebook](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter5/watermark.ipynb)] |
+| Tấn công Jailbreak | Muốn có được an toàn tốt hơn, trước hết phải học cách tấn công. Hãy tìm hiểu tấn công jailbreak "cậy miệng" LLM như thế nào! | [[Slide](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter6/dive-Jailbreak.pdf)] [[Hướng dẫn](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter6/README.md)] [[Notebook](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter6/dive-jailbreak.ipynb)] |
+| Steganography cho LLM | "Mực vô hình"! Muốn LLM vừa trả lời trôi chảy vừa lặng lẽ mang theo thông tin mà chỉ "người một nhà" mới nhận ra được? Steganography cho LLM sẽ cho bạn câu trả lời! | [[Slide](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter7/stega.pdf)] [[Hướng dẫn](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter7/README.md)] [[Notebook](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter7/llm_stega.ipynb)] |
+| Mô hình đa phương thức (multimodal) | Là mô hình ngôn ngữ lớn đa phương thức có khả năng mô phỏng thế giới thực đầy đủ hơn, nó làm thế nào để đạt được năng lực hiểu và sinh đa phương thức mạnh mẽ hơn? Liệu MLLM có giúp hiện thực hóa AGI? | [[Slide](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter8/mllms.pdf)]  [[Hướng dẫn](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter8/README.md)] [[Notebook](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter8/mllms.ipynb)] |
+| GUI Agent | Muốn "há miệng chờ sung", giải phóng đôi tay? Vậy hãy cùng để AI Agent đặt đồ ăn, trả lời tin nhắn, mua sắm so sánh giá thay bạn! | [[Slide](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter9/GUIagent.pdf)]  [[Hướng dẫn](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter9/README.md)] [[Notebook](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter9/GUIagent.ipynb)] |
+| An toàn Agent | Agent LLM đang bước vào hành trình hướng tới hệ điều hành của tương lai. Tuy nhiên, trong các kịch bản agent mở, LLM có nhận ra được rủi ro và mối đe dọa hay không? | [[Slide](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter10/dive-into-safety.pdf)] [[Hướng dẫn](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter10/README.md)] [[Notebook](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter10/agent.ipynb)] |
+| Căn chỉnh an toàn (safety alignment) bằng RLHF | Hướng dẫn thực nghiệm RLHF dựa trên PPO: hướng dẫn này "rất nguy hiểm", sau khi đọc xong hãy kiểm tra xem LLM của bạn có đang cười lạnh hay không. | [[Slide](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter11/RLHF.pdf)] [[Hướng dẫn](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter11/README.md)] [[Notebook](https://github.com/Lordog/dive-into-llms/tree/main/documents/chapter11/RLHF.ipynb)] |
 
 
 
-## 🔥 新上线：国产化《大模型开发全流程》
+## 🔥 Mới ra mắt: 《Toàn bộ quy trình phát triển LLM》trên nền tảng nội địa
 
-- **✨ 我们联合华为昇腾推出的《大模型开发全流程》公益教程正式上线！前沿技术+代码实践，手把手带你玩转AI大模型 ✨**: 
+- **✨ Chúng tôi phối hợp với Huawei Ascend (昇腾) chính thức ra mắt bộ hướng dẫn phi lợi nhuận 《Toàn bộ quy trình phát triển LLM》! Công nghệ tiên tiến + thực hành code, cầm tay chỉ việc để bạn làm chủ các LLM ✨**:
 
-  在《动手学大模型》原系列教程的基础上，我们联合华为开发了《大模型开发全流程》系列课程。本系列教程基于昇腾基础软硬件开发，覆盖PPT、实验手册、视频等教程形式。该教程分为初级、中级、高级系列，面向不同的大模型实践需求，旨在将前沿技术通过代码实践的方式，为相关研究者、开发者由浅入深地提供快速上手、应用昇腾已支持模型和全新模型迁移调优的全流程开发指南。
+  Trên nền chuỗi hướng dẫn gốc 《Dive into LLMs》, chúng tôi phối hợp với Huawei phát triển chuỗi khóa học 《Toàn bộ quy trình phát triển LLM》. Chuỗi hướng dẫn này được phát triển trên phần mềm và phần cứng nền tảng của Ascend, bao gồm nhiều hình thức như PPT, sổ tay thực nghiệm và video. Hướng dẫn chia thành các chuỗi sơ cấp, trung cấp và cao cấp, hướng tới các nhu cầu thực hành LLM khác nhau; mục đích là đưa công nghệ tiên tiến vào thực hành code, cung cấp cho các nhà nghiên cứu và nhà phát triển một hướng dẫn phát triển toàn bộ quy trình từ nông đến sâu để nhanh chóng bắt đầu, ứng dụng các mô hình mà Ascend đã hỗ trợ, cũng như migrate và tối ưu hóa các mô hình mới.
   
-- **🚀 前往昇腾社区探索《大模型开发全流程》系列课程**： 
+- **🚀 Hãy đến cộng đồng Ascend để khám phá chuỗi khóa học 《Toàn bộ quy trình phát triển LLM》**： 
   
-  👉《[大模型开发学习专区](https://www.hiascend.com/edu/growth/lm-development#classification-floor-1)》@ 昇腾社区 👈 
+  👉《[Khu học tập phát triển LLM](https://www.hiascend.com/edu/growth/lm-development#classification-floor-1)》@ Cộng đồng Ascend 👈 
   
-- **✨ 课程内容展示 ✨**
+- **✨ Giới thiệu nội dung khóa học ✨**
 
   <!-- <img src="./pics/icon/title.jpg" width="300"/>
   <img src="./pics/icon/cover.png" width="300"/>
@@ -85,29 +87,29 @@
   <img src="./pics/icon/agent.png" width="48%"/>
 </p>
 
-## 🙏 免责声明
+## 🙏 Tuyên bố miễn trừ trách nhiệm
 
-本教程所有内容仅仅来自于贡献者的个人经验、互联网数据、日常科研工作中的相关积累。所有技巧仅供参考，不保证百分百正确。若有任何问题，欢迎提交 Issue 或 PR。另本项目所用徽章来自互联网，如侵犯了您的图片版权请联系我们删除，谢谢。
+Toàn bộ nội dung của hướng dẫn này chỉ đến từ kinh nghiệm cá nhân của những người đóng góp, dữ liệu internet và những tích lũy liên quan trong công việc nghiên cứu hằng ngày. Mọi mẹo và kỹ thuật chỉ mang tính tham khảo, không đảm bảo chính xác tuyệt đối. Nếu có bất kỳ vấn đề nào, hoan nghênh gửi Issue hoặc PR. Ngoài ra, các badge dùng trong dự án này lấy từ internet; nếu xâm phạm bản quyền hình ảnh của bạn, xin liên hệ để chúng tôi xóa, cảm ơn.
 
-## 🤝 欢迎贡献
+## 🤝 Hoan nghênh đóng góp
 
-本教程目前是一个正在进行中的项目，如有疏漏在所难免，欢迎任何的PR及issue讨论。
+Hướng dẫn này hiện là một dự án đang được thực hiện, những thiếu sót là khó tránh khỏi; hoan nghênh mọi PR và thảo luận qua issue.
 
-## ❤️ 贡献者列表
+## ❤️ Danh sách người đóng góp
 
-感谢以下老师和同学对本项目的支持与贡献：
+Cảm ơn các thầy cô và các bạn sinh viên dưới đây đã ủng hộ và đóng góp cho dự án này:
 
-**《动手学大模型》系列教程开发团队**：
+**Nhóm phát triển chuỗi hướng dẫn 《Dive into LLMs》**：
 
-- 上海交通大学：[张倬胜](https://bcmi.sjtu.edu.cn/home/zhangzs/)、[袁童鑫](https://github.com/Lordog)、[马欣贝](https://scholar.google.com/citations?user=LpUi3EgAAAAJ&hl=zh-CN&oi=ao)、 [何志威](https://zwhe99.github.io)、[杜巍](https://scholar.google.com/citations?user=tFYUBLkAAAAJ&hl=en)、[赵皓东](https://dongdongzhaoup.github.io/)、[吴宗儒](https://zrw00.github.io/)、[吴铮](https://wuzheng02.github.io/)、[董凌众](https://github.com/LZ-Dong)、[张玉龙](https://aslan-yulong.github.io/)
+- Đại học Giao thông Thượng Hải：[张倬胜](https://bcmi.sjtu.edu.cn/home/zhangzs/)、[袁童鑫](https://github.com/Lordog)、[马欣贝](https://scholar.google.com/citations?user=LpUi3EgAAAAJ&hl=zh-CN&oi=ao)、 [何志威](https://zwhe99.github.io)、[杜巍](https://scholar.google.com/citations?user=tFYUBLkAAAAJ&hl=en)、[赵皓东](https://dongdongzhaoup.github.io/)、[吴宗儒](https://zrw00.github.io/)、[吴铮](https://wuzheng02.github.io/)、[董凌众](https://github.com/LZ-Dong)、[张玉龙](https://aslan-yulong.github.io/)
 
-- 新加坡国立大学：[费豪](http://haofei.vip/)
+- Đại học Quốc gia Singapore：[费豪](http://haofei.vip/)
 
-**《大模型开发全流程》系列教程开发团队：**
+**Nhóm phát triển chuỗi hướng dẫn 《Toàn bộ quy trình phát triển LLM》：**
 
-- 上海交通大学：[张倬胜](https://bcmi.sjtu.edu.cn/home/zhangzs/)、[刘功申](https://infosec.sjtu.edu.cn/DirectoryDetail.aspx?id=75)、[陈星宇](https://scholar.google.com/citations?user=d-dNtjrMJ5YC&hl=en)、[程彭洲](https://scholar.google.com/citations?user=qxnwzDUAAAAJ&hl=en)、[董凌众](https://github.com/LZ-Dong)、 [何志威](https://zwhe99.github.io)、[鞠天杰](https://scholar.google.com/citations?user=f8PPcnoAAAAJ&hl=en)、[马欣贝](https://scholar.google.com/citations?user=LpUi3EgAAAAJ&hl=zh-CN&oi=ao)、 [吴铮](https://scholar.google.com/citations?hl=zh-CN&user=qBM1UbUAAAAJ&view_op=list_works&gmla=AIfU4H6PG9JyjRub6BYIIZ4isQE7MBAM3Eoec6OJfX4z_8-pOE8bI1Wgdo3XL5qOZWR3U-h-lIP2q0zXt5gzyFKMSg7MNnBBWLv5d1IVG30UANczTP0)、[吴宗儒](https://zrw00.github.io/)、[闫子赫](https://scholar.google.com/citations?user=O2YfSHoAAAAJ&hl=zh-CN)、[姚杳](https://scholar.google.com/citations?user=tLMP3IkAAAAJ)、[袁童鑫](https://github.com/Lordog)、[赵皓东](https://dongdongzhaoup.github.io/);
+- Đại học Giao thông Thượng Hải：[张倬胜](https://bcmi.sjtu.edu.cn/home/zhangzs/)、[刘功申](https://infosec.sjtu.edu.cn/DirectoryDetail.aspx?id=75)、[陈星宇](https://scholar.google.com/citations?user=d-dNtjrMJ5YC&hl=en)、[程彭洲](https://scholar.google.com/citations?user=qxnwzDUAAAAJ&hl=en)、[董凌众](https://github.com/LZ-Dong)、 [何志威](https://zwhe99.github.io)、[鞠天杰](https://scholar.google.com/citations?user=f8PPcnoAAAAJ&hl=en)、[马欣贝](https://scholar.google.com/citations?user=LpUi3EgAAAAJ&hl=zh-CN&oi=ao)、 [吴铮](https://scholar.google.com/citations?hl=zh-CN&user=qBM1UbUAAAAJ&view_op=list_works&gmla=AIfU4H6PG9JyjRub6BYIIZ4isQE7MBAM3Eoec6OJfX4z_8-pOE8bI1Wgdo3XL5qOZWR3U-h-lIP2q0zXt5gzyFKMSg7MNnBBWLv5d1IVG30UANczTP0)、[吴宗儒](https://zrw00.github.io/)、[闫子赫](https://scholar.google.com/citations?user=O2YfSHoAAAAJ&hl=zh-CN)、[姚杳](https://scholar.google.com/citations?user=tLMP3IkAAAAJ)、[袁童鑫](https://github.com/Lordog)、[赵皓东](https://dongdongzhaoup.github.io/);
 
-- 华为昇腾社区：ZOMI、谢乾、程黎明、楼梨华、焦泽昱
+- Cộng đồng Huawei Ascend：ZOMI、谢乾、程黎明、楼梨华、焦泽昱
 
 ## 🌟 Star History
 

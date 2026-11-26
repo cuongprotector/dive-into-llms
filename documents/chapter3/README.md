@@ -1,66 +1,66 @@
-# 动手学大模型：大模型知识编辑
-导读: 语言模型的编辑方法和工具
-> 想操控语言模型在对指定知识的记忆？让我们选择合适的编辑方法，对特定知识进行编辑，并将对编辑后的模型进行验证！
+# Dive into LLMs：Knowledge Editing cho LLM
+Dẫn nhập: Phương pháp và công cụ chỉnh sửa mô hình ngôn ngữ
+> Muốn điều khiển những kiến thức mà mô hình ngôn ngữ ghi nhớ? Hãy chọn phương pháp chỉnh sửa phù hợp, chỉnh sửa một kiến thức cụ thể, rồi kiểm chứng mô hình sau khi chỉnh sửa!
 
-## 1. 本教程目标：
+## 1. Mục tiêu của hướng dẫn này：
 
-- 熟悉使用EasyEdit工具包
-- 掌握语言模型的编辑方法（最简）
-- 了解不同类型的编辑方法的选型和应用场景
+- Làm quen với bộ công cụ EasyEdit
+- Nắm vững phương pháp chỉnh sửa mô hình ngôn ngữ (bản tối giản)
+- Hiểu cách lựa chọn và các kịch bản ứng dụng của các loại phương pháp chỉnh sửa khác nhau
 
-## 2. 工作准备：
-### 2.1 了解EasyEdit
+## 2. Chuẩn bị：
+### 2.1 Tìm hiểu EasyEdit
 
 https://github.com/zjunlp/EasyEdit
 
-EasyEdit 是一个用于编辑语言模型的 Python 包，如 GPT-J、Llama、GPT-NEO、GPT2、T5等，其目标是针对一个特定的知识有效地改变语言模型的行为，而不会对其他输入的性能产生负面影响，同时易于使用且易于扩展。
+EasyEdit là một package Python dùng để chỉnh sửa mô hình ngôn ngữ, như GPT-J, Llama, GPT-NEO, GPT2, T5, v.v. Mục tiêu của nó là thay đổi hiệu quả hành vi của mô hình ngôn ngữ đối với một kiến thức cụ thể mà không ảnh hưởng tiêu cực đến hiệu năng trên các đầu vào khác, đồng thời dễ sử dụng và dễ mở rộng.
 
-EasyEdit 集成了现有的流行的编辑方法：
+EasyEdit tích hợp các phương pháp chỉnh sửa phổ biến hiện có：
 ![](./assets/1.png)
 
-### 2.2 主要框架
+### 2.2 Framework chính
 
 ![](./assets/2.png)
-EasyEdit包含一个统一的Editor、Method和Evaluate框架，分别代表编辑场景、编辑技术和评估方法。
-- Editor：描述工作场景，包含待编辑的模型，待编辑的知识，以及其他必要的超参数。
-- Method：所使用的具体知识编辑方法（例如ROME、MEND等）。
-- Evaluate：评估知识编辑性能的指标，包含了可靠性、通用性、局部性、可移植性。
-- Trainer：有些编辑方法需要一定的训练过程，由Trainer模块实现。
-## 3. 安装环境：
+EasyEdit bao gồm một framework thống nhất gồm Editor, Method và Evaluate, lần lượt đại diện cho kịch bản chỉnh sửa, kỹ thuật chỉnh sửa và phương pháp đánh giá.
+- Editor：mô tả kịch bản làm việc, gồm mô hình cần chỉnh sửa, kiến thức cần chỉnh sửa và các hyperparameter cần thiết khác.
+- Method：phương pháp knowledge editing cụ thể được sử dụng (ví dụ ROME, MEND, v.v.).
+- Evaluate：các metric đánh giá hiệu quả của knowledge editing, gồm độ tin cậy (reliability), tính tổng quát (generality), tính cục bộ (locality) và tính khả chuyển (portability).
+- Trainer：một số phương pháp chỉnh sửa cần một quá trình huấn luyện nhất định, được hiện thực bởi module Trainer.
+## 3. Cài đặt môi trường：
 ```
 git clone https://github.com/zjunlp/EasyEdit.git
-（可选）conda create -n EasyEdit python=3.9.7
+（tùy chọn）conda create -n EasyEdit python=3.9.7
 cd EasyEdit
 pip install -r requirements.txt
 ```
-## 4. 编辑案例
-> 目标：改变GPT-2-XL的知识记忆，将梅西(Lionel Messi)的职业从足球改成篮球(football->basketball). 
-步骤：
-- 选择编辑方法，准备参数
-- 准备知识编辑的数据
-- 实例化Editor
+## 4. Ví dụ chỉnh sửa
+> Mục tiêu：thay đổi trí nhớ kiến thức của GPT-2-XL, đổi nghề nghiệp của Messi (Lionel Messi) từ bóng đá sang bóng rổ (football->basketball). 
+Các bước：
+- Chọn phương pháp chỉnh sửa, chuẩn bị tham số
+- Chuẩn bị dữ liệu cho knowledge editing
+- Khởi tạo Editor
 - Run！
-下面以ROME方法为例具体介绍：
+Dưới đây giới thiệu chi tiết bằng phương pháp ROME làm ví dụ：
 ### 4.1 ROME
 Jupiter Notebook: [https://colab.research.google.com/drive/1KkyWqyV3BjXCWfdrrgbR-QS3AAokVZbr?usp=sharing#scrollTo=zWfGkNb9FBJQ] 
-- 选择编辑方法，准备参数
-  - 编辑方法选择为ROME，准备ROME和GPT2-XL所需要的参数。
-  - 例如：alg_name: "ROME"，model_name: "./hugging_cache/gpt2-xl"或为本地该模型的路径，"device": 使用的GPU序号
-  - 其余参数可保持默认
+- Chọn phương pháp chỉnh sửa, chuẩn bị tham số
+  - Chọn phương pháp chỉnh sửa là ROME, chuẩn bị các tham số cần thiết cho ROME và GPT2-XL.
+  - Ví dụ：alg_name: "ROME"，model_name: "./hugging_cache/gpt2-xl" hoặc là đường dẫn cục bộ của mô hình này，"device": số thứ tự GPU được sử dụng
+  - Các tham số còn lại có thể giữ mặc định
 ![](./assets/3.png)
-- 准备知识编辑的数据
+- Chuẩn bị dữ liệu cho knowledge editing
     ```
     prompts = ['Question:What sport does Lionel Messi play? Answer:'] # x_e
     ground_truth = ['football'] # y
     target_new = ['basketball'] # y_e
     subject = ['Lionel Messi'] 
     ```
-- 实例化Editor，将准备好的参数传入BaseEditor类进行实例化，得到定制的Editor实例。
+- Khởi tạo Editor: truyền các tham số đã chuẩn bị vào lớp BaseEditor để khởi tạo, thu được một instance Editor tùy chỉnh.
     ```
     hparams = ROMEHyperParams.from_hparams('./hparams/ROME/gpt2-xl.yaml')
     editor=BaseEditor.from_hparams(hparams)
     ```
-- Run! 调用editor的edit方法：
+- Run! Gọi phương thức edit của editor：
     ```
     metrics, edited_model, _ = editor.edit(
         prompts=prompts,
@@ -71,13 +71,13 @@ Jupiter Notebook: [https://colab.research.google.com/drive/1KkyWqyV3BjXCWfdrrgbR
     )
     ```
 ![](./assets/4.png)
-> 备注：首次编辑某个模型时会下载Wiki语料，并为该模型计算各层的状态（stats_dir: "./data/stats"）并存下，在后续的每次编辑中复用。因此，首次编辑有所耗时，确保网络通畅的情况下可耐心等待。
-### 4.2 验证与评估
-editor.edit会返回metrics（由EasyEdit的Evaluate模块计算）。形式为：
+> Ghi chú：Khi chỉnh sửa một mô hình lần đầu tiên, hệ thống sẽ tải corpus Wiki, tính trạng thái (stats) của từng layer cho mô hình đó (stats_dir: "./data/stats") và lưu lại, dùng lại cho mỗi lần chỉnh sửa sau đó. Vì vậy lần chỉnh sửa đầu tiên tốn khá nhiều thời gian, hãy kiên nhẫn chờ và đảm bảo mạng thông suốt.
+### 4.2 Kiểm chứng và đánh giá
+editor.edit sẽ trả về metrics (do module Evaluate của EasyEdit tính). Dạng như sau：
 ![](./assets/5.png)
-要得到通用性、局部性、可移植性的数值，需要在edit方法中传入用于评估的数据。
+Để có được các giá trị về tính tổng quát (generality), tính cục bộ (locality), tính khả chuyển (portability), cần truyền dữ liệu dùng để đánh giá vào phương thức edit.
 
-以局部性为例，会导致edit方法计算局部性的指标，即在locality_inputs上模型回答的正确率。
+Lấy tính cục bộ (locality) làm ví dụ, khi đó phương thức edit sẽ tính metric tính cục bộ, tức là độ chính xác khi mô hình trả lời trên locality_inputs.
 ```
 locality_inputs = {
     'neighborhood':{
@@ -93,7 +93,7 @@ metrics, edited_model, _ = editor.edit(
     keep_original_weight=False
 )
 ```
-或者直接比较前后模型的generte行为。
+Hoặc so sánh trực tiếp hành vi generate của mô hình trước và sau khi chỉnh sửa.
 ```
 generation_prompts = [
     "Lionel Messi, the",
@@ -113,9 +113,9 @@ post_edit_outputs = edited_model.generate(
     attention_mask=batch['attention_mask'].to('cuda'),
     max_new_tokens=3)
 ```
-## 5. 规模化的编辑（可选）
+## 5. Chỉnh sửa quy mô lớn (tùy chọn)
 ### 5.1 Batch edit
-多条数据可以形成并列的列表同时传入edit方法进行batch edit，此时MEMIT为最佳方法。（https://colab.research.google.com/drive/1P1lVklP8bTyh8uxxSuHnHwB91i-1LW6Z）
+Nhiều mẫu dữ liệu có thể được xếp thành các danh sách song song và truyền đồng thời vào phương thức edit để batch edit; khi đó MEMIT là phương pháp tốt nhất. （https://colab.research.google.com/drive/1P1lVklP8bTyh8uxxSuHnHwB91i-1LW6Z）
 ```
 prompts = ['Question:What sport does Lionel Messi play? Answer:',
             'The law in Ikaalinen declares the language']
@@ -123,7 +123,7 @@ ground_truth = ['football', 'Finnish']
 target_new = ['basketball', 'Swedish']
 subject = ['Lionel Messi', 'Ikaalinen']
 ```
-### 5.2 Benchmark上测试
+### 5.2 Kiểm thử trên benchmark
 - Counterfact
 - ZsRE
 ```
