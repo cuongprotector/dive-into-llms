@@ -16,7 +16,7 @@ Dẫn nhập: Phần này giới thiệu việc xây dựng agent LLM và đánh
 
 ### 1.1 Tìm hiểu agent LLM
 
-Đọc hướng dẫn：[[Slides](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter7/agents.pdf)] 
+Đọc hướng dẫn：[[Slides](./dive-into-safety.pdf)] 
 
 ### 1.2 Tìm hiểu "hệ điều hành tự chủ" của agent LLM
 

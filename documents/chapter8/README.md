@@ -29,7 +29,7 @@ Chúng tôi chia các MLLM hiện có thành các loại khác nhau dựa trên 
 ![mllm](assets/MLLM-summary.png)
 
 
-- Đọc hướng dẫn đầy đủ：[[Slides](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter6/mllms.pdf)] 
+- Đọc hướng dẫn đầy đủ：[[Slides](./mllms.pdf)] 
 
 
 - Thêm các bài tổng quan (survey) liên quan

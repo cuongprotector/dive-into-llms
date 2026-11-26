@@ -7,7 +7,7 @@
 3. Thử thực hiện inference với GUI Agent đã xây dựng
 ## 1. Chuẩn bị
 ### 1.1 Tìm hiểu lộ trình công nghệ và hiện trạng nghiên cứu trong lĩnh vực GUI Agent
-Đọc hướng dẫn：[[Slides](https://github.com/Lordog/dive-into-llms/blob/main/documents/chapter8/GUIagent.pdf)]
+Đọc hướng dẫn：[[Slides](./GUIagent.pdf)]
 
 ### 1.2 Tìm hiểu GUI Agent tương tác người-máy thích ứng là gì
 Bài báo tham khảo：[[Paper](https://arxiv.org/abs/2503.16465)]
